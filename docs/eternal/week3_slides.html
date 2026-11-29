@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UltraRentz — Eternal Week 3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0b0f1a; color: #f4f6fb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; padding: 6vh 8vw; }
+  .slide.on { display: flex; }
+  .tag { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #14f195; margin-bottom: 18px; font-weight: 700; }
+  h1 { font-size: clamp(36px, 7vw, 80px); line-height: 1.05; font-weight: 800; }
+  h2 { font-size: clamp(28px, 4.6vw, 54px); line-height: 1.1; font-weight: 800; margin-bottom: 26px; }
+  p.lead { font-size: clamp(18px, 2.4vw, 30px); color: #c3c9d9; margin-top: 22px; line-height: 1.35; }
+  ul { list-style: none; }
+  li { font-size: clamp(17px, 2.2vw, 28px); line-height: 1.35; padding: 11px 0 11px 30px; position: relative; color: #e3e7f1; border-bottom: 1px solid #1d2436; }
+  li:last-child { border-bottom: none; }
+  li::before { content: ""; position: absolute; left: 0; top: 22px; width: 12px; height: 12px; border-radius: 3px; background: linear-gradient(135deg,#9945ff,#14f195); }
+  .grad { background: linear-gradient(90deg,#9945ff,#14f195); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: #131a2b; border: 1px solid #2a3350; border-radius: 16px; padding: 20px; }
+  .card b { display: block; font-size: clamp(17px, 2vw, 24px); margin-bottom: 8px; }
+  .card span { color: #aab2c8; font-size: clamp(14px, 1.6vw, 19px); line-height: 1.35; }
+  .card .out { display: block; margin-top: 12px; color: #14f195; font-weight: 700; font-size: clamp(14px, 1.6vw, 19px); }
+  table { border-collapse: collapse; width: 100%; max-width: 900px; font-size: clamp(17px, 2.1vw, 26px); }
+  td { padding: 12px 14px; border-bottom: 1px solid #1d2436; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  tr.hl td { color: #14f195; }
+  .nav { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 13px; color: #5e6782; }
+  .tapzone { position: fixed; inset: 0; display: flex; }
+  .tapzone div { flex: 1; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <div class="tag">Colosseum Eternal · Week 3</div>
+  <h1><span class="grad">UltraRentz</span></h1>
+  <p class="lead">Renters hand over a month's rent and lose control of it. It earns them almost nothing, and too often it comes back late or short.</p>
+  <p class="lead" style="font-size:18px;margin-top:40px;color:#7d87a3">Ben Ogungbeje · Founder</p>
+</section>
+
+<section class="slide">
+  <div class="tag">Shipped this week · 1</div>
+  <h2>A real app, live on Solana devnet</h2>
+  <div class="grid">
+    <div class="card"><b>Tenant</b><span>Pays the deposit into a vault nobody else controls</span><span class="out">→ sees it earn, gets it back</span></div>
+    <div class="card"><b>Landlord / agent</b><span>Approves release, or raises a claim with evidence</span><span class="out">→ must prove any deduction</span></div>
+    <div class="card"><b>Keeper</b><span>Watches every tenancy</span><span class="out">→ pays out with no one pressing a button</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">Shipped this week · 2</div>
+  <h2>Letting agents can act for landlords</h2>
+  <ul>
+    <li><b>Agent registry</b>: only registered, active agents can act</li>
+    <li><b>Landlord approval</b>: the landlord must approve their agent, so a tenant can't name themselves</li>
+    <li><b>Security checks</b>: 9 attack attempts, all rejected on-chain</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="tag">Shipped this week · 3</div>
+  <h2>A path to real yield</h2>
+  <ul>
+    <li><b>Jupiter Lend Earn adapter</b> written in Rust, accounts checked against Jupiter's own SDK</li>
+    <li><b>Keeper withdraws and settles</b> in one transaction</li>
+    <li><b>Honest limit:</b> tested against a mock lender; Jupiter's SDK is mainnet-only, so a mainnet-fork test is next</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="tag">What we prioritised</div>
+  <h2>Proving the problem</h2>
+  <table>
+    <tr><td>Ireland: deposit protection law passed</td><td class="n">2015</td></tr>
+    <tr><td>Ireland: switched on since</td><td class="n">Never</td></tr>
+    <tr class="hl"><td>Irish deposit disputes where tenant got money back (2021)</td><td class="n">94%</td></tr>
+    <tr><td>Average RTB adjudication</td><td class="n">17 weeks</td></tr>
+    <tr><td>England &amp; Wales deposits held</td><td class="n">£5.53bn</td></tr>
+    <tr><td>Interest the largest scheme pays tenants</td><td class="n">0.36%</td></tr>
+  </table>
+  <p class="lead" style="font-size:16px;color:#7d87a3">Sources: RTB, TheJournal.ie, TDS Statistical Briefing 2025, DPS.</p>
+</section>
+
+<section class="slide">
+  <div class="tag">Challenges</div>
+  <h2>What was hard</h2>
+  <ul>
+    <li><b>Toolchain</b>: new Rust crates broke the Solana build; fixed with newer platform tools</li>
+    <li><b>Yield testing</b>: no Jupiter Lend on devnet, so we built a compatible mock</li>
+    <li><b>Scale for a pilot</b>: public devnet limits, and non-crypto users with no test funds</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="tag">Next week</div>
+  <h2>From devnet to people</h2>
+  <ul>
+    <li>Public pilot: inviting ~500 tenants, ~100 landlords, ~20 letting agents</li>
+    <li>One-click test funds and a feedback form</li>
+    <li>Final submission with real pilot numbers</li>
+  </ul>
+  <p class="lead" style="margin-top:30px">Thank you 🙏</p>
+</section>
+
+<div class="tapzone"><div id="prev"></div><div id="next"></div></div>
+<div class="nav" id="nav"></div>
+
+<script>
+  const s = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  const show = n => { i = Math.max(0, Math.min(s.length - 1, n)); s.forEach((el, k) => el.classList.toggle('on', k === i)); document.getElementById('nav').textContent = `${i + 1} / ${s.length} · → / ← to move`; };
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.addEventListener('keydown', e => { if (['ArrowRight',' ','PageDown'].includes(e.key)) show(i + 1); if (['ArrowLeft','PageUp'].includes(e.key)) show(i - 1); });
+  show(0);
+</script>
+</body>
+</html>

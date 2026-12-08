@@ -44,7 +44,7 @@ Built for the Concordium Trusted Agents Hackathon (Encode x Concordium), Decembe
 ## What's here
 
 ```
-concordium/contract/        Rust smart contract (concordium-std 10.1) + 7 unit tests
+concordium/contract/        Rust smart contract (concordium-std 11) + 8 unit tests
 concordium/agent/agent.mjs  The agent service: signs its own transactions with the Agent account's key
 concordium/agent/proposal.mjs  The AI comparison (Claude API, or a free rule-based fallback)
 concordium/agent/propose.mjs   Dry run of the AI step, no blockchain
@@ -57,8 +57,9 @@ app/src/lib/concordium.ts   Reads the contract and builds wallet transactions
 ### 1. One-time setup
 
 ```bash
-rustup target add wasm32-unknown-unknown
-cargo install --locked cargo-concordium
+rustup update
+rustup target add wasm32v1-none
+cargo install --locked cargo-concordium   # v5 or later
 ```
 
 In Chrome, install the **Concordium Wallet for Web**. Create a testnet identity with the test identity provider, then **three accounts**: Landlord, Tenant, Agent. Request test CCD from the faucet for each (the tenant needs at least 750 plus a little for fees).

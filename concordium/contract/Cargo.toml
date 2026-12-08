@@ -1,23 +1,22 @@
 [package]
 name = "ultrarentz_deposit"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 description = "UltraRentz Deposit Agent: a tenancy deposit escrow on Concordium where the AI agent proposes and both humans decide."
 
 [features]
-default = ["std"]
-std = ["concordium-std/std"]
+default = []
 bump_alloc = ["concordium-std/bump_alloc"]
 
 [dependencies]
-concordium-std = { version = "10.1", default-features = false }
+concordium-std = "11.0"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
-[workspace]
-
 [profile.release]
 opt-level = "s"
 codegen-units = 1
+
+[workspace]

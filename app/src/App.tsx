@@ -6,6 +6,7 @@ import PayDepositForm from "./components/PayDepositForm";
 import StatCard from "./components/StatCard";
 import TenancyCard from "./components/TenancyCard";
 import LandlordView from "./components/LandlordView";
+import ConcordiumAgentView from "./components/ConcordiumAgentView";
 import {
   CLUSTER_LABEL, CONFIG_PDA, Config, Tenancy, fetchMyTenancies, fmt, fmtDuration, phaseOf, tenantYieldBps, toConfig, useProgram,
 } from "./lib/program";
@@ -24,9 +25,14 @@ export default function App() {
   const [toast, setToast] = useState<Toast>(null);
   const [dark, setDark] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [tab, setTab] = useState<"tenant" | "landlord">(() => (location.hash === "#landlord" ? "landlord" : "tenant"));
+  type Tab = "tenant" | "landlord" | "agent";
+  const [tab, setTab] = useState<Tab>(() => (location.hash.startsWith("#agent") ? "agent" : location.hash === "#landlord" ? "landlord" : "tenant"));
   const [refreshKey, setRefreshKey] = useState(0);
-  useEffect(() => { history.replaceState(null, "", tab === "landlord" ? "#landlord" : "#tenant"); }, [tab]);
+  useEffect(() => {
+    // Keep the agent's link (#agent?deposit=…&p=…) intact when opening that tab.
+    if (tab === "agent" && location.hash.startsWith("#agent")) return;
+    history.replaceState(null, "", `#${tab}`);
+  }, [tab]);
   const [paid, setPaid] = useState<{ id: string; principal: number; at: number }[]>([]);
   const seen = useRef<Map<string, Tenancy>>(new Map());
 
@@ -107,23 +113,23 @@ export default function App() {
           <div className="flex items-center gap-6">
             <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-300">UltraRentz</span>
             <nav className="hidden sm:flex gap-1">
-              {(["tenant", "landlord"] as const).map((k) => (
+              {(["tenant", "landlord", "agent"] as const).map((k) => (
                 <button
                   key={k}
                   onClick={() => setTab(k)}
                   className={`px-3 py-1.5 rounded-lg text-sm font-semibold ${tab === k ? "bg-primary/10 text-primary" : "text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"}`}
                 >
-                  {k === "tenant" ? "I'm a tenant" : "Landlord / Agent"}
+                  {k === "tenant" ? "I'm a tenant" : k === "landlord" ? "Landlord / Agent" : "Deposit Agent (Concordium)"}
                 </button>
               ))}
             </nav>
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden md:inline text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
-              Solana · {CLUSTER_LABEL}
+              {tab === "agent" ? "Concordium · Testnet" : `Solana · ${CLUSTER_LABEL}`}
             </span>
             <button onClick={() => setDark((d) => !d)} className="text-xl" title="Toggle theme">{dark ? "☀️" : "🌙"}</button>
-            <WalletMultiButton />
+            {tab !== "agent" && <WalletMultiButton />}
           </div>
         </div>
       </header>
@@ -131,23 +137,27 @@ export default function App() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {tab === "tenant" ? "Your deposit, protected and earning" : "Deposits, handled for you"}
+            {tab === "tenant" ? "Your deposit, protected and earning" : tab === "landlord" ? "Deposits, handled for you" : "An AI deposit agent you can hold to account"}
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            {tab === "tenant"
+            {tab === "agent"
+              ? "The agent compares the check-in and check-out reports and proposes a split, with a reason for every deduction. It can't pay anyone: money moves only when the landlord and the tenant both approve. Every step is recorded on Concordium."
+              : tab === "tenant"
               ? "It comes back automatically when you move out. If your landlord claims damage, they have to prove it."
               : "No deposit admin. Approve a release in one click, or raise an evidenced claim that independent jurors decide. You earn a share of the interest."}
           </p>
           <div className="sm:hidden flex justify-center gap-2 mt-6">
-            {(["tenant", "landlord"] as const).map((k) => (
+            {(["tenant", "landlord", "agent"] as const).map((k) => (
               <button key={k} onClick={() => setTab(k)} className={`px-3 py-1.5 rounded-lg text-sm font-semibold ${tab === k ? "bg-primary text-white" : "bg-white text-gray-600"}`}>
-                {k === "tenant" ? "I'm a tenant" : "Landlord / Agent"}
+                {k === "tenant" ? "I'm a tenant" : k === "landlord" ? "Landlord / Agent" : "Deposit Agent"}
               </button>
             ))}
           </div>
         </div>
 
-        {!publicKey ? (
+        {tab === "agent" ? (
+          <ConcordiumAgentView />
+        ) : !publicKey ? (
           <div className="max-w-xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 text-center">
             <p className="text-gray-700 dark:text-gray-300 mb-6">
               {tab === "tenant" ? "Connect your wallet to see your deposit." : "Connect your wallet to see the deposits held for you."}
@@ -218,7 +228,7 @@ export default function App() {
       )}
 
       <footer className="text-center text-xs text-gray-400 py-10">
-        UltraRentz · test tokens only · Solana {CLUSTER_LABEL} · program 13BK…TzX
+        UltraRentz · test tokens only · Solana {CLUSTER_LABEL} · program 13BK…TzX · Deposit Agent on Concordium testnet
       </footer>
     </div>
   );

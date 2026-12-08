@@ -1,0 +1,12 @@
+{
+  "property": "Demo HMO, Room 3",
+  "date": "2026-01-10",
+  "items": [
+    { "item": "Carpet", "condition": "Good, light wear near door" },
+    { "item": "Walls", "condition": "Freshly painted, no marks" },
+    { "item": "Mattress", "condition": "New, protector fitted" },
+    { "item": "Desk", "condition": "Good, no scratches" },
+    { "item": "Window blind", "condition": "Working" },
+    { "item": "Cleanliness", "condition": "Professionally cleaned" }
+  ]
+}

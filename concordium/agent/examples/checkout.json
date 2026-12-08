@@ -1,0 +1,13 @@
+{
+  "property": "Demo HMO, Room 3",
+  "date": "2026-12-08",
+  "inspector": "Inspection Agent (simulated)",
+  "items": [
+    { "item": "Carpet", "condition": "Wine stain 20cm, centre of room" },
+    { "item": "Walls", "condition": "Blu-tack marks above desk" },
+    { "item": "Mattress", "condition": "Good, protector fitted" },
+    { "item": "Desk", "condition": "Good, no scratches" },
+    { "item": "Window blind", "condition": "Cord broken, not working" },
+    { "item": "Cleanliness", "condition": "Clean" }
+  ]
+}

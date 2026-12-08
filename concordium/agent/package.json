@@ -1,0 +1,14 @@
+{
+  "name": "ultrarentz-concordium-agent",
+  "private": true,
+  "type": "module",
+  "description": "UltraRentz Deposit Agent: the agent service that signs its own Concordium transactions.",
+  "scripts": {
+    "propose": "node propose.mjs examples/checkin.json examples/checkout.json 750",
+    "agent": "node agent.mjs"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@grpc/grpc-js": "^1.12.0"
+  }
+}

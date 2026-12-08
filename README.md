@@ -2,6 +2,8 @@
 
 Yield-bearing rent deposits with automated release and DAO dispute resolution, written in Rust with Anchor 0.32.
 
+> **New: the UltraRentz Deposit Agent on Concordium.** An accountable AI agent that holds a simulated tenancy deposit, proposes a release with a reason for every deduction, and can't move money unless the landlord and tenant both approve. Contract, agent service and the app's new **Deposit Agent (Concordium)** tab: see [`concordium/README.md`](concordium/README.md).
+
 ## How it works
 
 1. **Lock.** The tenant deposits USDC (a test mint on devnet) into a vault owned by a program PDA, one per tenancy.

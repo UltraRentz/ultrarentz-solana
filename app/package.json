@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@concordium/browser-wallet-api-helpers": "^3.3.0",
+    "@concordium/web-sdk": "^12.1.0",
     "@coral-xyz/anchor": "^0.32.1",
     "@solana/spl-token": "^0.4.13",
     "@solana/wallet-adapter-base": "^0.9.27",
